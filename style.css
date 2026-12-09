@@ -1,0 +1,296 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    color: #263342;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eaf4ff, #f8efff 55%, #fff5e8);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.contenidor {
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 18px;
+}
+
+body.activitat-en-curs .contenidor {
+    align-items: stretch;
+    padding: 0;
+}
+
+.targeta {
+    width: min(720px, 100%);
+    padding: clamp(24px, 5vw, 44px);
+    border: 1px solid #ffffff;
+    border-radius: 24px;
+    background: #ffffffed;
+    box-shadow: 0 16px 48px #36465b1a;
+}
+
+.targeta h1 {
+    margin: 0 0 16px;
+    color: #293d59;
+    font-size: clamp(30px, 5vw, 42px);
+}
+
+.targeta h2 {
+    margin: 26px 0 8px;
+    color: #405775;
+    font-size: 20px;
+}
+
+.targeta p,
+.targeta li {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.etiqueta {
+    margin: 0 0 12px;
+    color: #607b9c;
+    font-size: 14px !important;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+#formulariSessio {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+#formulariSessio label,
+#formulariSessio legend {
+    color: #3b4d63;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#formulariSessio input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #cbd6e4;
+    border-radius: 10px;
+    background-color: #fff;
+    font: inherit;
+}
+
+#formulariSessio input:focus {
+    border-color: #6489bd;
+    outline: 3px solid #6489bd33;
+}
+
+.selector-admin {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.selector-admin label {
+    color: #3b4d63;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.selector-admin select {
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #cbd6e4;
+    border-radius: 10px;
+    background-color: #fff;
+    font: inherit;
+}
+
+.controls-admin-activitat {
+    position: fixed;
+    z-index: 10;
+    top: 10px;
+    right: 10px;
+}
+
+.controls-admin-activitat button {
+    min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid #9b4a4a;
+    border-radius: 10px;
+    color: #6c2727;
+    background: #fff1f1;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.controls-admin-activitat button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+#formulariSessio fieldset {
+    display: grid;
+    gap: 10px;
+    margin: 8px 0;
+    padding: 12px;
+    border: 1px solid #d7dfeb;
+    border-radius: 12px;
+}
+
+.missatge-admin {
+    margin: 0;
+    color: #42688f;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.camps-edat {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.camps-edat div {
+    display: grid;
+    gap: 8px;
+}
+
+.boto-principal,
+.boto-secundari {
+    min-height: 48px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.boto-principal {
+    color: #fff;
+    background: #557da9;
+}
+
+.boto-principal:hover {
+    background: #42688f;
+}
+
+.boto-secundari {
+    color: #3d526b;
+    background: #e8eef6;
+}
+
+.boto-secundari:hover {
+    background: #dce6f1;
+}
+
+.pantalla-introduccio ul {
+    padding-left: 24px;
+}
+
+.pantalla-introduccio li {
+    margin: 8px 0;
+}
+
+.descripcio-infant {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f1f6fc;
+}
+
+.pantalla-final {
+    text-align: center;
+}
+
+.accions-finals {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.estat-carrega {
+    margin: auto;
+    color: #425c78;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#marcActivitat {
+    width: 100vw;
+    height: 100vh;
+    border: 0;
+    background: #f2f2f2;
+}
+
+@media (max-width: 520px) {
+    .contenidor {
+        align-items: flex-start;
+        padding: 16px 12px;
+    }
+
+    .targeta {
+        border-radius: 18px;
+    }
+
+    .targeta p,
+    .targeta li {
+        font-size: 16px;
+    }
+
+    .accions-finals {
+        flex-direction: column;
+    }
+}
+.controls-resposta-introduccio {
+    position: fixed;
+    z-index: 5;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    width: 12%;
+    flex-direction: column;
+}
+
+.controls-resposta-introduccio button {
+    flex: 1;
+    border: 1px solid #888;
+    font: inherit;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.controls-resposta-introduccio .resposta-correcta {
+    background-color: #d9f2d9;
+}
+
+.controls-resposta-introduccio .resposta-incorrecta {
+    background-color: #f2d9d9;
+}
+
+.controls-resposta-introduccio button:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+@media (max-width: 650px) {
+    .controls-resposta-introduccio {
+        width: 15%;
+    }
+
+    .controls-resposta-introduccio button {
+        font-size: 15px;
+    }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sessió d'activitats - TDR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="contenidor">
+        <section id="pantallaBenvinguda" class="targeta pantalla-benvinguda">
+            <p class="etiqueta">TDR · Avaluació d'habilitats prelectores</p>
+            <h1>Benvinguts a la sessió</h1>
+            <p>Introdueix les dades abans de començar. Per protegir la privacitat, fes servir codis en lloc de noms quan sigui possible. Les dades es quedaran en aquest dispositiu i no s'enviaran a cap servidor.</p>
+
+            <form id="formulariSessio">
+                <label for="idInfant">Identificador de l'infant</label>
+                <input id="idInfant" name="idInfant" type="text" autocomplete="off" required>
+
+                <label for="idAvaluador">Identificador de l'avaluador</label>
+                <input id="idAvaluador" name="idAvaluador" type="text" autocomplete="off" required>
+
+                <fieldset>
+                    <legend>Edat de l'infant</legend>
+                    <div class="camps-edat">
+                        <div>
+                            <label for="edatAnys">Anys</label>
+                            <input id="edatAnys" name="edatAnys" type="number" min="0" max="18" step="1" required>
+                        </div>
+                        <div>
+                            <label for="edatMesos">Mesos</label>
+                            <input id="edatMesos" name="edatMesos" type="number" min="0" max="11" step="1" value="0" required>
+                        </div>
+                    </div>
+                </fieldset>
+                <p id="missatgeModeAdmin" class="missatge-admin" hidden>Mode administrador activat. No cal indicar l'edat real de l'infant.</p>
+
+                <label for="numeroSessio">Número de sessió</label>
+                <input id="numeroSessio" name="numeroSessio" type="number" min="1" step="1" value="1" required>
+
+                <button class="boto-principal" type="submit">Començar la sessió</button>
+            </form>
+        </section>
+
+        <section id="pantallaIntroduccio" class="targeta pantalla-introduccio" hidden>
+            <p id="progresActivitat" class="etiqueta"></p>
+            <h1 id="nomActivitat"></h1>
+            <p id="descripcioInfant" class="descripcio-infant"></p>
+            <div id="selectorActivitatAdmin" class="selector-admin" hidden>
+                <label for="activitatAdmin">Escull l'activitat</label>
+                <select id="activitatAdmin">
+                    <option value="sc">Recompte de síl·labes</option>
+                    <option value="si">Identificació de sons inicials</option>
+                    <option value="ran">Denominació ràpida d'imatges</option>
+                </select>
+                <p id="estatAdmin" role="status" aria-live="polite" hidden></p>
+            </div>
+            <div id="controlsRespostaIntroduccio" class="controls-resposta-introduccio" role="group" aria-label="Botons per registrar la resposta" hidden>
+                <button class="resposta-correcta" type="button" disabled>Bé</button>
+                <button class="resposta-incorrecta" type="button" disabled>Malament</button>
+            </div>
+            <h2>Instruccions per a l'adult</h2>
+            <ul id="instruccionsAdult"></ul>
+            <button id="comencarActivitat" class="boto-principal" type="button">Començar l'activitat</button>
+            <button id="finalitzarSessioAdmin" class="boto-secundari" type="button" hidden>Finalitzar sessió</button>
+        </section>
+
+        <p id="estatCarrega" class="estat-carrega" role="status" hidden>Carregant l'activitat...</p>
+        <iframe id="marcActivitat" title="Activitat del TDR" hidden></iframe>
+        <div id="controlsAdminActivitat" class="controls-admin-activitat" hidden>
+            <button id="aturarActivitat" class="boto-secundari" type="button" disabled>Aturar l'activitat</button>
+        </div>
+
+        <section id="pantallaFinal" class="targeta pantalla-final" hidden>
+            <p class="etiqueta">Sessió completada</p>
+            <h1>Moltes gràcies per participar!</h1>
+            <p>L'adult pot descarregar els resultats de la sessió o preparar-ne una de nova.</p>
+            <div class="accions-finals">
+                <button id="descarregarResultats" class="boto-principal" type="button">Descarregar resultats</button>
+                <button id="novaSessio" class="boto-secundari" type="button">Nova sessió</button>
+            </div>
+            <p id="estatDescarrega" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

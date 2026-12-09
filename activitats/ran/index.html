@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denominació seriada d'imatges - TDR</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<main id="pantallaExercici" class="joc" hidden>
+        <section class="activitat">
+            <div id="quadrícula" class="quadrícula" aria-label="Quadrícula de nou imatges"></div>
+        </section>
+        <aside class="controls-adult">
+            <p id="etiquetaFase">Familiarització</p>
+            <button id="botoFase" class="boto-principal">Passar a l'exercici</button>
+        </aside>
+    </main>
+
+    <section id="pantallaErrors" class="pantalla-errors" hidden>
+        <div class="targeta-errors">
+            <h1>Registre d'errors</h1>
+            <p>Marca les imatges que l'infant ha anomenat incorrectament a cada pantalla.</p>
+            <div class="contenidor-taula">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Imatge</th>
+                            <th scope="col">Pantalla 1</th>
+                            <th scope="col">Pantalla 2</th>
+                            <th scope="col">Pantalla 3</th>
+                        </tr>
+                    </thead>
+                    <tbody id="filesErrors"></tbody>
+                </table>
+            </div>
+            <button id="guardarResultats" class="boto-principal">Guardar resultats</button>
+            <p id="estatDesament" role="status" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

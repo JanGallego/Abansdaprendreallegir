@@ -1,0 +1,174 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.pantalla-inici {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.instruccions-adult {
+    width: min(700px, 100%);
+    padding: 32px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px #0000001a;
+}
+
+.instruccions-adult h1 {
+    margin-top: 0;
+}
+
+.instruccions-adult li {
+    margin: 12px 0;
+    line-height: 1.5;
+}
+
+.instruccions-adult button {
+    margin-top: 16px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 8px;
+    background-color: #d9f2d9;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.pantalla-inici > .controls-adult {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 12%;
+    height: 100%;
+    flex-direction: column;
+}
+
+.invisibles {
+    opacity: 0;
+}
+
+.joc {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+.joc[hidden] {
+    display: none;
+}
+
+.activitat {
+    width: 88%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    padding: 20px;
+}
+
+.activitat h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+#instruccio {
+    font-size: 23px;
+    text-align: center;
+}
+
+#progres {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #777;
+}
+
+.zona-audio {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.zona-audio button {
+    min-height: 48px;
+    padding: 10px 18px;
+    border: 1px solid #7890a8;
+    border-radius: 8px;
+    background-color: #e5edfa;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.zona-audio button:hover {
+    background-color: #d4e2f4;
+}
+
+#cronometre {
+    margin-top: 40px;
+    font-size: 26px;
+}
+
+.controls-adult {
+    width: 12%;
+    display: flex;
+    flex-direction: column;
+}
+
+.controls-adult button {
+    flex: 1;
+    border: 1px solid #888;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#correcte {
+    background-color: #d9f2d9;
+}
+
+#incorrecte {
+    background-color: #f2d9d9;
+}
+
+@media (max-width: 650px) {
+    .pantalla-inici > .controls-adult {
+        width: 15%;
+    }
+
+    .activitat h1 {
+        font-size: 25px;
+    }
+
+    .controls-adult {
+        width: 15%;
+    }
+
+    .controls-adult button {
+        font-size: 15px;
+    }
+
+    .zona-audio {
+        gap: 8px;
+    }
+
+    .zona-audio button {
+        padding: 8px 10px;
+        font-size: 15px;
+    }
+}
